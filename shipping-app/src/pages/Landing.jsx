@@ -1,9 +1,20 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import ScrollReveal from '../components/ScrollReveal';
 import '../styles/Landing.css';
 
 const Landing = () => {
+    const { isAuthenticated } = useAuth();
+    const navigate = useNavigate();
+
+    // Redirect to dashboard if already logged in
+    useEffect(() => {
+        if (isAuthenticated) {
+            navigate('/dashboard');
+        }
+    }, [isAuthenticated, navigate]);
+
     return (
         <div className="landing-page">
             {/* Hero Section */}
@@ -33,7 +44,7 @@ const Landing = () => {
 
                         <ScrollReveal animation="fade-up" delay={0.3}>
                             <div className="hero-buttons">
-                                <Link to="/request" className="btn btn-primary btn-lg">
+                                <Link to={isAuthenticated ? "/request" : "/login"} className="btn btn-primary btn-lg">
                                     Start Shipping <i className="ri-arrow-right-line"></i>
                                 </Link>
                                 <Link to="/services" className="btn btn-outline btn-lg">

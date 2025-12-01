@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import '../styles/Dashboard.css';
 
 const Dashboard = () => {
+    const { user } = useAuth();
+
     // Mock data for shipments
     const shipments = [
         { id: 'SHP-2025-001', origin: 'Shanghai, CN', destination: 'Los Angeles, US', status: 'In Transit', eta: 'Dec 15, 2025' },
@@ -15,7 +18,7 @@ const Dashboard = () => {
             <div className="container">
                 <div className="dashboard-header">
                     <div>
-                        <h1>Welcome back, John!</h1>
+                        <h1>Welcome back, {user?.name || 'User'}!</h1>
                         <p>Here's what's happening with your shipments today.</p>
                     </div>
                     <Link to="/request" className="btn btn-primary">
