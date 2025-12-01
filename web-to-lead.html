@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shipping Request</title>
+  <!-- Add Remix Icon for beautiful icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4fbff;
+      --card: #ffffff;
+      --accent: #0b69d6;
+      --accent-hover: #0953aa;
+      --muted: #6b7280;
+      --text: #07203a;
+      --border: #e5e7eb;
+      --input-bg: #f9fafb;
+      --success: #10b981;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, var(--bg), #eef7ff);
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 550px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(11, 105, 214, 0.1);
+      padding: 48px;
+      box-sizing: border-box;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      color: var(--text);
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .row .form-group {
+      flex: 1;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.8;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      font-size: 18px;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      /* Left padding for icon */
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--input-bg);
+      font-size: 15px;
+      color: var(--text);
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    /* Adjust padding for textareas which might not have centered icons */
+    textarea {
+      padding-left: 16px;
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(11, 105, 214, 0.1);
+    }
+
+    input:focus+.input-icon,
+    .input-wrapper:focus-within .input-icon {
+      color: var(--accent);
+    }
+
+    #submit_btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: white;
+      padding: 18px 32px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      margin-top: 24px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      box-shadow: 0 10px 20px rgba(11, 105, 214, 0.2);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.5px;
+    }
+
+    #submit_btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(11, 105, 214, 0.3);
+      background: linear-gradient(135deg, #0b69d6, #084d9d);
+    }
+
+    #submit_btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 5px 10px rgba(11, 105, 214, 0.2);
+    }
+
+    #submit_btn:disabled {
+      opacity: 0.8;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* Icon animation */
+    .btn-icon {
+      font-size: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    #submit_btn:hover .btn-icon {
+      transform: translateX(3px) translateY(-3px);
+    }
+
+    /* Custom scrollbar */
+    .card::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .card::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .card::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Create Shipping Request</h1>
+    <p class="subtitle">Fill in the details below to schedule your pickup</p>
+
+    <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DdM00000h1bHi"
+      method="POST" target="hidden_iframe">
+      <input type="hidden" name="oid" value="00DdM00000h1bHi">
+      <input type="hidden" name="retURL" value="http://localhost:8000/thank-you.html">
+      <input type="hidden" name="assign" value="1">
+      <input type="hidden" id="00NdM00001lkU80" name="00NdM00001lkU80" value="Web-to-Lead" />
+
+      <div class="row">
+        <div class="form-group">
+          <label for="first_name">First Name</label>
+          <div class="input-wrapper">
+            <i class="ri-user-line input-icon"></i>
+            <input id="first_name" maxlength="40" name="first_name" type="text" placeholder="John" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="last_name">Last Name</label>
+          <div class="input-wrapper">
+            <i class="ri-user-smile-line input-icon"></i>
+            <input id="last_name" maxlength="80" name="last_name" type="text" placeholder="Doe" required />
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrapper">
+            <i class="ri-mail-line input-icon"></i>
+            <input id="email" maxlength="80" name="email" type="email" placeholder="john@example.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <div class="input-wrapper">
+            <i class="ri-phone-line input-icon"></i>
+            <input id="phone" maxlength="40" name="phone" type="text" placeholder="+1 234 567 8900" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="company">Company</label>
+          <div class="input-wrapper">
+            <i class="ri-building-line input-icon"></i>
+            <input id="company" maxlength="40" name="company" type="text" placeholder="Acme Corp" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="state">State/Province</label>
+          <div class="input-wrapper">
+            <i class="ri-map-pin-line input-icon"></i>
+            <input id="state" maxlength="20" name="state" type="text" placeholder="NY" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="pickup_address">Pickup Address</label>
+        <textarea id="00NdM00001lkger" name="00NdM00001lkger" rows="3" wrap="soft"
+          placeholder="Enter full pickup address..."></textarea>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="shipment_type">Shipment Type</label>
+          <div class="input-wrapper">
+            <i class="ri-box-3-line input-icon"></i>
+            <select id="00NdM00001lkjyj" name="00NdM00001lkjyj" title="Shipment Type">
+              <option value="">-- Select Type --</option>
+              <option value="General">General</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Fragile">Fragile</option>
+              <option value="Hazardous">Hazardous</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="estimated_weight">Weight (kg)</label>
+          <div class="input-wrapper">
+            <i class="ri-weight-line input-icon"></i>
+            <input id="00NdM00001lkpiH" name="00NdM00001lkpiH" type="number" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="priority">Priority</label>
+          <div class="input-wrapper">
+            <i class="ri-speed-line input-icon"></i>
+            <select id="00NdM00001lkll8" name="00NdM00001lkll8" title="Preferred Shipment Priority">
+              <option value="">-- Select Priority --</option>
+              <option value="Normal">Normal</option>
+              <option value="Express">Express</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="estimated_value">Value (INR)</label>
+          <div class="input-wrapper">
+            <i class="ri-money-dollar-circle-line input-icon"></i>
+            <input id="00NdM00001lkqMb" name="00NdM00001lkqMb" type="number" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="delivery_address">Delivery Address</label>
+        <textarea id="00NdM00001lklYF" name="00NdM00001lklYF" rows="3" wrap="soft"
+          placeholder="Enter full delivery address..."></textarea>
+      </div>
+
+      <!-- Custom Button Structure -->
+      <button type="submit" id="submit_btn">
+        <span class="btn-text">Submit Request</span>
+        <i class="ri-send-plane-fill btn-icon"></i>
+        <div class="spinner"></div>
+      </button>
+    </form>
+  </div>
+
+  <!-- Hidden iframe -->
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+  <script>
+    const form = document.querySelector('form');
+    const iframe = document.getElementById('hidden_iframe');
+    const btn = document.getElementById('submit_btn');
+    const btnText = btn.querySelector('.btn-text');
+    const btnIcon = btn.querySelector('.btn-icon');
+    const spinner = btn.querySelector('.spinner');
+    let submitted = false;
+
+    form.addEventListener('submit', function () {
+      submitted = true;
+      btn.disabled = true;
+      btnText.textContent = 'Processing...';
+      btnIcon.style.display = 'none'; // Hide icon while loading
+      spinner.style.display = 'block';
+    });
+
+    iframe.addEventListener('load', function () {
+      if (submitted) {
+        setTimeout(() => {
+          window.location.href = 'thank-you.html';
+        }, 800);
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+.contact-page {
+    background: var(--bg-body);
+    min-height: calc(100vh - var(--header-height));
+}
+
+.contact-header {
+    background: var(--bg-dark);
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.contact-header h1 {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.contact-header p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    padding: 80px 20px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.info-card {
+    background: var(--bg-card);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    transition: transform 0.2s;
+}
+
+.info-card:hover {
+    transform: translateY(-2px);
+}
+
+.info-card i {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 16px;
+    display: block;
+}
+
+.info-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--secondary);
+}
+
+.info-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.contact-form-container {
+    background: var(--bg-card);
+    padding: 48px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-form-container h2 {
+    margin-bottom: 32px;
+    color: var(--secondary);
+}
+
+.contact-form-container .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.contact-form-container input,
+.contact-form-container textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border-light);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s;
+}
+
+.contact-form-container input:focus,
+.contact-form-container textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.success-message {
+    text-align: center;
+    padding: 40px;
+    background: #ecfdf5;
+    border-radius: 16px;
+    color: #065f46;
+}
+
+.success-message i {
+    font-size: 48px;
+    color: #10b981;
+    margin-bottom: 16px;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .info-card {
+        flex: 1;
+        min-width: 250px;
+    }
+}

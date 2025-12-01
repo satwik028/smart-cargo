@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thank you — Shipping Company</title>
+
+  <!-- Optional: auto-redirect back to your site after 8 seconds
+       Uncomment the next line and replace https://yourdomain.com with your target URL -->
+  <!-- <meta http-equiv="refresh" content="8;url=https://yourdomain.com" /> -->
+
+  <style>
+    :root{
+      --bg:#f4fbff;
+      --card:#ffffff;
+      --accent:#0b69d6;
+      --muted:#6b7280;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg,var(--bg),#eef7ff);
+    }
+    .card{
+      width:min(880px,92%);
+      max-width:860px;
+      background:var(--card);
+      border-radius:14px;
+      box-shadow:0 10px 30px rgba(11,105,214,0.08);
+      padding:40px;
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+    .emoji{
+      font-size:54px;
+      width:88px;height:88px;
+      display:flex;align-items:center;justify-content:center;
+      border-radius:16px;background:linear-gradient(135deg,#e6f0ff,#ffffff);
+      box-shadow:0 6px 18px rgba(11,105,214,0.06);
+    }
+    h1{margin:0;font-size:22px;color:#07203a}
+    p{margin:8px 0 0;color:var(--muted);line-height:1.5}
+    .actions{margin-top:18px;display:flex;gap:12px;align-items:center}
+    .btn{
+      background:var(--accent);color:white;padding:10px 16px;border-radius:10px;border:none;
+      cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+      box-shadow:0 6px 14px rgba(11,105,214,0.12)
+    }
+    .link{color:var(--accent);text-decoration:none;font-weight:600}
+    @media (max-width:640px){
+      .card{flex-direction:column; text-align:center}
+      .emoji{margin-bottom:6px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="Thank you">
+    <div class="emoji" aria-hidden="true">✅</div>
+    <div style="flex:1">
+      <h1>Thank you — we’ve received your request</h1>
+      <p>
+        Thank you, and we'll get back to you very soon.<br/>
+        Our Sales Executive will review your details and contact you with a quote or next steps.
+      </p>
+
+      <div class="actions">
+        <!-- Replace the href with your site or a helpful page -->
+        <a class="btn" href="https://yourdomain.com" title="Return to website">Return to website</a>
+        <a class="link" href="mailto:support@yourdomain.com">Contact support</a>
+      </div>
+
+      <p style="margin-top:14px;font-size:13px;color:#98a2b3">
+        Reference ID: <span id="ref">--</span>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // if your web-to-lead form can append an ID or token as a querystring param (e.g. ?ref=ABC123),
+    // this script will display it. Useful for support.
+    const params = new URLSearchParams(location.search);
+    const ref = params.get('ref') || params.get('leadId') || params.get('ticket');
+    if(ref){
+      document.getElementById('ref').textContent = ref;
+    }else{
+      document.getElementById('ref').textContent = 'Not available';
+    }
+  </script>
+</body>
+</html>
